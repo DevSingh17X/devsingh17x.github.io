@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EAEFEA;
+    --paper-deep: #DCE3DC;
+    --ink: #16242A;
+    --ink-soft: #4A5A57;
+    --accent: #8C2F39;     /* oxblood / anatomical-plate red */
+    --accent-soft: #B5707A;
+    --teal: #3E6259;       /* muted surgical teal */
+    --line: #B9C2BA;
+    --radius: 2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* faint paper texture via repeating lines */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image: repeating-linear-gradient(
+      transparent, transparent 27px, rgba(22,36,42,0.035) 28px
+    );
+    z-index:0;
+  }
+
+  .sheet{
+    position:relative;
+    max-width:680px;
+    margin:6vh auto;
+    background:var(--paper);
+    border:1px solid var(--line);
+    box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(22,36,42,0.35);
+    z-index:1;
+  }
+
+  /* folder tab */
+  .tab{
+    position:absolute;
+    top:-18px;
+    left:32px;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    padding:6px 14px;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  header{
+    padding:64px 40px 28px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+
+  .stamp{
+    position:absolute;
+    top:40px;
+    right:36px;
+    border:1.5px solid var(--accent);
+    color:var(--accent);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.14em;
+    padding:6px 10px;
+    transform:rotate(6deg);
+    border-radius:3px;
+    opacity:0.85;
+  }
+
+  .field-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 10px;
+  }
+
+  h1{
+    font-family:'Spectral', serif;
+    font-weight:600;
+    font-size:44px;
+    line-height:1.05;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+
+  .role{
+    font-size:16px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .role strong{ color:var(--ink); font-weight:600; }
+
+  /* pulse trace divider — signature element */
+  .pulse-wrap{
+    padding:0 40px;
+    border-bottom:1px solid var(--line);
+    background:var(--paper-deep);
+  }
+  .pulse-wrap svg{
+    display:block;
+    width:100%;
+    height:48px;
+  }
+  .pulse-path{
+    fill:none;
+    stroke:var(--accent);
+    stroke-width:1.6;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: draw 2.2s ease-out 0.2s forwards;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .pulse-path{ animation:none; stroke-dashoffset:0; }
+  }
+  @keyframes draw{
+    to{ stroke-dashoffset:0; }
+  }
+
+  main{ padding:36px 40px 8px; }
+
+  section{ margin-bottom:36px; }
+
+  h2{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin:0 0 14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  h2::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  p.note{
+    margin:0;
+    font-size:16.5px;
+    color:var(--ink);
+  }
+  p.note .edit{
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  .vitals{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .vital{
+    background:var(--paper);
+    padding:14px 16px;
+  }
+  .vital .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+  }
+  .vital .v{
+    font-size:15px;
+    font-weight:500;
+  }
+
+  footer{
+    padding:24px 40px 40px;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  footer .stat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:0.06em;
+  }
+  footer .stat .dot{
+    display:inline-block;
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--teal);
+    margin-right:7px;
+    box-shadow:0 0 0 3px rgba(62,98,89,0.15);
+  }
+  footer a{
+    color:var(--accent);
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    border-bottom:1px solid var(--accent-soft);
+    padding-bottom:1px;
+  }
+  footer a:hover{ color:var(--ink); border-color:var(--ink); }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:2px;
+  }
+
+  @media (max-width:600px){
+    .sheet{ margin:0; border-left:none; border-right:none; }
+    header{ padding:56px 22px 24px; }
+    main{ padding:28px 22px 8px; }
+    footer{ padding:20px 22px 32px; }
+    .pulse-wrap{ padding:0 22px; }
+    h1{ font-size:34px; }
+    .stamp{ right:22px; top:24px; font-size:9.5px; padding:5px 8px;}
+    .vitals{ grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="sheet">
+    <div class="tab">CASE FILE · STUDENT RECORD</div>
+
+    <header>
+      <div class="stamp">MBBS · ACTIVE</div>
+      <p class="field-label">Patient of Record</p>
+      <h1>Dev Singh</h1>
+      <p class="role"><strong>MBBS Student</strong> — Kasturba Medical College, Manipal</p>
+    </header>
+
+    <div class="pulse-wrap">
+      <svg viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true">
+        <path class="pulse-path" d="M0,24 L160,24 L182,24 L196,6 L212,42 L228,24 L246,24 L600,24" />
+      </svg>
+    </div>
+
+    <main>
+      <section>
+        <h2>Admission Note</h2>
+        <!-- Edit this paragraph freely — replace with your own story, interests, or goals. -->
+        <p class="note">
+          Currently training to become a doctor, one cadaver lab and clinical round at a time.
+          Based on the west coast of Karnataka, balancing textbooks with the occasional sunset
+          at the beach. <span class="edit">(Swap this line for whatever you'd actually want people to know about you.)</span>
+        </p>
+      </section>
+
+      <section>
+        <h2>Vitals</h2>
+        <div class="vitals">
+          <div class="vital">
+            <div class="k">Institution</div>
+            <div class="v">KMC Manipal</div>
+          </div>
+          <div class="vital">
+            <div class="k">Programme</div>
+            <div class="v">MBBS</div>
+          </div>
+          <div class="vital">
+            <div class="k">Location</div>
+            <div class="v">Manipal, Karnataka</div>
+          </div>
+          <div class="vital">
+            <div class="k">Status</div>
+            <div class="v">In Training</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="stat"><span class="dot"></span>Record last updated June 2026</span>
+      <!-- Replace with your real email / LinkedIn / Instagram etc. -->
+      <a href="mailto:dev.singh@example.com">Get in touch →</a>
+    </footer>
+  </div>
+
+</body>
+</html>
